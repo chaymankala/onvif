@@ -206,6 +206,13 @@ func (dev *Device) addEndpoint(Key, Value string) {
 		Value = u.String()
 	}
 
+	// Keep the first address advertised for a service. Some cameras list
+	// <Media> twice (Media 1.0, then Media 2.0); letting the later one win
+	// sends Media 1.0 requests to the Media 2.0 endpoint.
+	if _, exists := dev.endpoints[lowCaseKey]; exists {
+		return
+	}
+
 	dev.endpoints[lowCaseKey] = Value
 }
 
